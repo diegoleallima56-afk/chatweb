@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat ao Vivo - Login</title>
+    <link rel="icon" href="diego.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- TELA DE LOGIN COM FIREBASE AUTH -->
+    <div id="tela-login" class="login-container">
+        <h2>🔐 Entrar no Chat</h2>
+        <p>Faça login com sua conta autorizada:</p>
+        
+        <form id="login-form">
+            <input type="email" id="login-email" placeholder="Seu e-mail..." required autocomplete="email">
+            <input type="password" id="login-senha" placeholder="Sua senha..." required autocomplete="current-password">
+            <button type="submit" class="botao-entrar">Entrar 🚀</button>
+        </form>
+        <p id="erro-login" class="erro-texto oculto"></p>
+    </div>
+
+    <!-- TELA DO CHAT (Inicialmente oculta) -->
+    <div id="tela-chat" class="chat-container oculto">
+        <div class="chat-header">
+            <h2>💬 Chat ao Vivo</h2>
+            <button id="botao-sair" title="Sair da conta">Sair 🚪</button>
+        </div>
+        
+        <div id="chat-mensagens" class="chat-mensagens"></div>
+
+        <form id="chat-form" class="chat-form">
+            <div class="input-grupo">
+                <input type="text" id="mensagem-texto" placeholder="Digite sua mensagem..." required autocomplete="off">
+                <button type="button" id="botao-emoji" title="Inserir Emoji">😊</button>
+            </div>
+            <button type="submit" class="botao-enviar">Enviar 🚀</button>
+        </form>
+
+        <!-- Menu flutuante de Emojis -->
+        <div id="painel-emojis" class="painel-emojis oculto">
+            <span class="emoji">😀</span>
+            <span class="emoji">😂</span>
+            <span class="emoji">😍</span>
+            <span class="emoji">🔥</span>
+            <span class="emoji">👍</span>
+            <span class="emoji">🚀</span>
+            <span class="emoji">🎉</span>
+            <span class="emoji">❤️</span>
+            <span class="emoji">😎</span>
+            <span class="emoji">✨</span>
+        </div>
+    </div>
+
+    <!-- Script rápido para abrir/fechar o painel de emojis -->
+    <script>
+        const botaoEmoji = document.getElementById("botao-emoji");
+        const painelEmojis = document.getElementById("painel-emojis");
+        const inputMensagem = document.getElementById("mensagem-texto");
+
+        botaoEmoji.addEventListener("click", () => {
+            painelEmojis.classList.toggle("oculto");
+        });
+
+        document.querySelectorAll(".painel-emojis .emoji").forEach(item => {
+            item.addEventListener("click", (e) => {
+                inputMensagem.value += e.target.textContent;
+                painelEmojis.classList.add("oculto");
+                inputMensagem.focus();
+            });
+        });
+    </script>
+
+    <!-- Arquivo principal do Firebase -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
